@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: php-projet-oumou
+spec:
+  replicas: 3
+  selector:
+    matchLabels: 
+      app: php-projet-oumou
+  template:
+    metadata:
+      labels:
+        app: php-projet-oumou
+    spec: 
+      containers:
+      - name: php-projet-oumou
+        image: oumoutoure/img_php:latest
+        imagePullPolicy: Always
+        ports: 
+          - containerPort: 80
+        env:
+          - name: DB_HOST
+            value: db
+          - name: DB_NAME
+            value: gestion_produits
+          - name: DB_USER
+            value: root
+          - name: DB_PASSWORD
+            value: root
+        volumeMounts:
+            - name: php-sessions
+              mountPath: /tmp
+      volumes:
+        - name: php-sessions
+          persistentVolumeClaim:
+            claimName: php-sessions-pvc
+          

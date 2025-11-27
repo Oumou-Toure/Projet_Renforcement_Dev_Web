@@ -1,0 +1,25 @@
+services:
+  php_tp_dev:
+    build: ./php
+    image: oumoutoure/img_php:latest
+    ports: 
+      - "${PORT_PHP}:80"
+    volumes:
+      - ./php/www:/var/www/html
+      - uploads_data:/var/www/html/uploads
+    depends_on: 
+      - db
+
+  db:
+    build: ./database
+    image: oumoutoure/img_mysql:latest
+    ports:
+      - "${PORT_MYSQL}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DB} 
+volumes:
+  mysql-data:
+  uploads_data:
